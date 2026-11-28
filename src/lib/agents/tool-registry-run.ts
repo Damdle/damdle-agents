@@ -1,10 +1,10 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { safeFetcher } from "@/lib/agents/indexer-net";
-import { answers, indexDescriptor, type ToolsOutcome } from "@/lib/agents/tool-registry";
+import { ROBOTS_REFUSAL, answers, indexDescriptor, type ToolsOutcome } from "@/lib/agents/tool-registry";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const TOOL_COLUMNS = "id, name, description, protocol, endpoint, auth, operations, tags, source_url, last_checked_at, last_answered_at";
+export const TOOL_COLUMNS = "id, name, description, protocol, endpoint, auth, operations, tags, origin, source_url, last_checked_at, last_answered_at";
 
 export type RegistryTool = {
   id: string;
@@ -15,6 +15,7 @@ export type RegistryTool = {
   auth: string;
   operations: { name: string; description: string }[];
   tags: string[];
+  origin: "site" | "mcp_registry";
   source_url: string;
   last_checked_at: string | null;
   last_answered_at: string | null;
@@ -58,7 +59,11 @@ export async function indexToolsFrom(url: string): Promise<ToolsOutcome> {
     },
   });
   if (outcome.status === "indexed") await checkAnswers(admin, outcome.url);
-  else if (outcome.status === "gone" && outcome.url) await admin.rpc("remove_tools", { p_source_url: outcome.url });
+  else if (outcome.status === "gone" && outcome.url) {
+    // A robots rule is a deliberate "no": nothing from that host stays, imported entries included. A missing file is not.
+    if (outcome.reason === ROBOTS_REFUSAL) await admin.rpc("opt_out_tool_host", { p_host: new URL(outcome.url).hostname });
+    else await admin.rpc("remove_tools", { p_source_url: outcome.url });
+  }
   return outcome;
 }
 

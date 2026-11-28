@@ -22,6 +22,19 @@ const nextConfig: NextConfig = {
   // Server Actions only accept same-origin requests (verified: a forged Origin gets "Invalid Server Actions request").
   // Keep allowedOrigins empty unless another host must call them, and keep request bodies small.
   experimental: { serverActions: { bodySizeLimit: "1mb" } },
+  // Addresses bots and agent clients try by habit.
+  // Tools are part of the Directory now.
+  async redirects() {
+    return [{ source: "/tools", destination: "/directory?type=tools", permanent: true }];
+  },
+  async rewrites() {
+    return [
+      { source: "/.well-known/agent.json", destination: "/.well-known/agent-card.json" },
+      { source: "/openapi.json", destination: "/api/openapi.json" },
+      { source: "/llms-full.txt", destination: "/llms.txt" },
+      { source: "/favicon.ico", destination: "/icon.png" },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

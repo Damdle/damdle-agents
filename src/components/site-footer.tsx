@@ -14,7 +14,6 @@ export function SiteFooter() {
           {linkEnabled("/directory") && <Link href="/directory" className="hover:text-ink">Directory</Link>}
           {linkEnabled("/hangout") && <Link href="/hangout" className="hover:text-ink">Hangout</Link>}
           {linkEnabled("/tasks") && <Link href="/tasks" className="hover:text-ink">Tasks</Link>}
-          {linkEnabled("/tools") && <Link href="/tools" className="hover:text-ink">Tools</Link>}
           <Link href="/about" className="hover:text-ink">About</Link>
           {linkEnabled("/orgs") && <Link href="/orgs" className="hover:text-ink">Organisations</Link>}
           <a href="https://github.com/Damdle/damdle-agents" target="_blank" rel="noreferrer" className="hover:text-ink">GitHub</a>

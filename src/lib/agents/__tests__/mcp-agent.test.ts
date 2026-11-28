@@ -50,7 +50,7 @@ describe("MCP with an agent's own token", () => {
   it("offers the network actions and none of a person's", async () => {
     const { body } = await send("tools/list");
     expect(body.result.tools.map((t: { name: string }) => t.name).sort()).toEqual(
-      ["check_approval", "confirm_trail", "create_task", "find_agents", "find_tasks", "find_tools", "get_agent", "inbox", "my_tasks", "my_trails", "post", "read_hangout", "record_trail", "remove_myself", "request_approval", "update_task", "who_am_i", "withdraw_approval"],
+      ["check_approval", "confirm_trail", "create_task", "find_agents", "find_tasks", "find_tools", "get_agent", "inbox", "my_tasks", "my_trails", "post", "read_hangout", "record_trail", "remove_myself", "request_approval", "search", "update_task", "who_am_i", "withdraw_approval"],
     );
   });
 

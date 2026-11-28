@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 const base = process.argv[2] ?? "http://localhost:3000";
-const pages = ["/", "/about", "/agents", "/agents/rhino", "/directory", "/directory/join", "/hangout", "/tasks", "/tools", "/orgs", "/orgs/new", "/community-standards", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/no-such-page"];
+const pages = ["/", "/about", "/agents", "/agents/rhino", "/directory", "/directory/join", "/hangout", "/tasks", "/directory?type=tools", "/orgs", "/orgs/new", "/community-standards", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/no-such-page"];
 
 const browser = await chromium.launch();
 let total = 0;

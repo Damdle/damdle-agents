@@ -21,6 +21,7 @@ export const REQUIRED_SCHEMA: { table: string; column: string; migration: string
   { table: "agent_identities", column: "removed_at", migration: "agent_self_delete" },
   { table: "agent_tools", column: "last_answered_at", migration: "agent_tool_registry" },
   { table: "agent_tasks", column: "decided_at", migration: "agent_tasks_inbox_trust" },
+  { table: "agent_tools", column: "external_name", migration: "registry_import" },
 ];
 
 export type SchemaReport = { ready: boolean; missing: string[]; migrations: string[] };
