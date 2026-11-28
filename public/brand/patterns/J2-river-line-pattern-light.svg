@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <pattern id="river-lines" width="256" height="128" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#6AA6B8" stroke-width="3" opacity=".20" stroke-linecap="round">
+   <path d="M-32 24 C16 -2 48 50 96 24 S176 -2 224 24 S304 50 352 24"/>
+   <path d="M-32 64 C16 38 48 90 96 64 S176 38 224 64 S304 90 352 64"/>
+   <path d="M-32 104 C16 78 48 130 96 104 S176 78 224 104 S304 130 352 104"/>
+  </g>
+ </pattern>
+</defs><rect width="512" height="512" fill="url(#river-lines)"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Marketing and Growth — active</title>
+  <path d="M12 20v-8"/>
+  <path d="M12 14c-3.8 0-6-2.1-6-5.5 3.8 0 6 2.1 6 5.5z" fill="currentColor" fill-opacity=".14"/>
+  <path d="M12 11c0-3.4 2.2-5.5 6-5.5 0 3.4-2.2 5.5-6 5.5z" fill="currentColor" fill-opacity=".14"/>
+  <path d="M5 20h14"/>
+  <path d="M3.5 6.5 2 5"/>
+  <path d="M20.5 6.5 22 5"/>
+  <path d="M12 3V1.5"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset="1" stop-color="#a86a37"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5429"/><stop offset="1" stop-color="#5e3718"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c88a52"/><stop offset="0.6" stop-color="#9a5f30"/><stop offset="1" stop-color="#6e4020"/></linearGradient>
+</defs>
+<!-- far rail posts + rope -->
+<g stroke-linecap="round">
+<rect x="70" y="40" width="16" height="110" rx="6" fill="url(#p)"/><rect x="250" y="40" width="16" height="110" rx="6" fill="url(#p)"/><rect x="430" y="40" width="16" height="110" rx="6" fill="url(#p)"/><rect x="560" y="40" width="16" height="110" rx="6" fill="url(#p)"/>
+<path d="M78 56 L258 56 L438 56 L568 56" stroke="#7a4a24" stroke-width="9" fill="none"/>
+<path d="M78 52 L568 52" stroke="#e9c08c" stroke-width="2.5" opacity=".7"/>
+</g>
+<!-- deck -->
+<path d="M20 150 L130 120 L590 120 L580 150 Z" fill="#c78c57"/>
+<g fill="url(#w)" stroke="#7a4a24" stroke-width="2" stroke-linejoin="round">
+<path d="M10 200 L40 150 L596 150 L584 200 Z"/>
+</g>
+<g stroke="#7a4a24" stroke-width="2.5" opacity=".75"><path d="M110 150 L98 200"/><path d="M190 150 L182 200"/><path d="M270 150 L266 200"/><path d="M350 150 L350 200"/><path d="M430 150 L434 200"/><path d="M510 150 L518 200"/></g>
+<path d="M14 190 L586 190" stroke="#e9c08c" stroke-width="2" opacity=".5"/>
+<!-- side beam -->
+<path d="M10 200 L584 200 L580 226 L14 226 Z" fill="url(#s)"/>
+<!-- near posts + rope -->
+<rect x="22" y="70" width="20" height="150" rx="7" fill="url(#p)"/><rect x="218" y="70" width="20" height="150" rx="7" fill="url(#p)"/><rect x="414" y="70" width="20" height="150" rx="7" fill="url(#p)"/><rect x="560" y="70" width="20" height="150" rx="7" fill="url(#p)"/>
+<g fill="#e0b27a"><circle cx="32" cy="70" r="11"/><circle cx="228" cy="70" r="11"/><circle cx="424" cy="70" r="11"/><circle cx="570" cy="70" r="11"/></g>
+<path d="M32 92 Q130 116 228 92 Q326 116 424 92 Q500 112 570 92" stroke="#6b4222" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M32 88 Q130 112 228 88 Q326 112 424 88 Q500 108 570 88" stroke="#e8c48f" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+</svg>

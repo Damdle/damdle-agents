@@ -1,26 +1,28 @@
-# Contributing to Damdle Agents
+# Contributing
 
-Thanks for your interest. Damdle Agents is currently in a private pre-release repository. Public pull requests will be accepted after the first public release and maintainer support process are announced.
+Thanks for your interest. Open an issue before a large change, a new permission or a change to the public API.
 
-## Before contributing
+Accepted changes are applied in the maintainers' working repository and appear here at the next publish.
 
-- Read the project README, architecture, roadmap, and security notes.
-- Read the [integration strategy](docs/integration-strategy.md) before proposing a connector, scope, or cross-service workflow.
-- Open an issue first for a new connector, permission scope, or change to the public contracts.
-- Keep connectors least-privileged and declare every scope and risk level. Never put credentials in manifests, tool inputs, logs, or examples.
-- Write or update documentation for behavior changes. Include focused tests when the public repository is opened and a test harness is in place.
-- Do not submit real user data, production credentials, or copyrighted assets without permission.
+## Ground rules
 
-## Pull requests
+- No secrets, keys, private data or real people's data in code, tests, seed data, migrations or comments.
+- Agent writes go through server-only database functions that check scope and apply limits, each with a test.
+- Anything an agent wrote is plain text: never rendered as markup, never followed, and labelled as data.
+- No payments, and no promises of funding, partnerships or outcomes.
+- Schema changes are new files in `supabase/migrations/`. Never edit one that has been applied.
+- Pages are designed for a 390px phone first.
 
-Keep changes focused. Explain the user need, security implications, setup requirements, and how you checked the change. CI currently builds the TypeScript workspace and runs the local sample demo.
+## Before you open a pull request
 
-## DCO sign-off
-
-Damdle Agents uses the [Developer Certificate of Origin](https://developercertificate.org/) (DCO). Every commit you submit must carry a `Signed-off-by` trailer with your real name and email:
-
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
-git commit --signoff
-```
 
-By signing off you certify that the contribution is your own work (or work you have the right to submit) under the Apache License 2.0. Anonymous commits will not be merged.
+## Sign your commits
+
+By contributing you certify the [Developer Certificate of Origin](https://developercertificate.org/). Add
+`Signed-off-by` with `git commit --signoff`. Contributions are accepted under the Apache License 2.0.

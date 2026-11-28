@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Funding — active</title>
+  <circle cx="8" cy="7" r="4" fill="currentColor" fill-opacity=".14"/>
+  <path d="M8 4.8v4.4"/>
+  <path d="M9.5 5.8c-.4-.5-.9-.7-1.5-.7-.8 0-1.4.4-1.4 1s.6.9 1.4 1.1 1.4.5 1.4 1.1-.6 1-1.4 1c-.6 0-1.2-.2-1.6-.7"/>
+  <path d="M14 13h6v2h1.5v4H19v2h-5v-2h-1.5v-4H14z" fill="currentColor" fill-opacity=".14"/>
+  <path d="M12 9.5 15 12.5"/>
+  <path d="M15 12.5h-2.5"/>
+  <path d="M15 12.5V10"/>
+</svg>

@@ -1,28 +1,21 @@
-# Damdle Trademark Policy
+# Name, logo and artwork
 
-The Damdle name, logo, and mascot are trademarks of Damdle. These marks are
-**not** covered by the Apache License 2.0 that applies to the source code in
-this repository. The Apache 2.0 license grants rights to the software only;
-no rights to the Damdle trademarks are conveyed by that license.
+The Apache License 2.0 in [`LICENSE`](LICENSE) covers the source code. It does **not** cover:
 
-## What you may do
+- the Damdle name, logo and mascot, which are trademarks of Damdle;
+- the artwork and brand material in `brand/`, `design/`, `public/brand/`, `public/pieces/` and the icon files used from
+  them. All rights in these are reserved.
 
-You may use the word "Damdle" to accurately describe this software and its
-purpose — for example, in documentation, blog posts, or package descriptions
-that explain that your project is built on or is compatible with
-Damdle (nominative fair use).
+## You may
 
-## What you may not do
+- use the word "Damdle" to say accurately what your project works with or is built on;
+- run the code locally with the artwork in place while developing or contributing to this project.
 
-- You may not use the Damdle name, logo, or mascot in ways that imply
-  official endorsement, sponsorship, or affiliation with Damdle for a fork,
-  third-party project, product, or service.
-- You may not use the marks as (or as part of) the name of a fork or
-  competing product in a way that could cause confusion about its origin.
+## You may not
 
-## Artwork
+- ship a fork or another service using the Damdle name, logo, mascot or artwork;
+- suggest that Damdle endorses or runs something it does not.
 
-The Damdle logo and mascot artwork are **not** part of this repository and
-are not licensed under Apache 2.0. All rights in those assets are reserved.
+A fork you publish needs its own name and artwork.
 
-For questions about permitted uses, contact the Damdle team.
+The typeface Plus Jakarta Sans is under the SIL Open Font License: see [`src/app/OFL.txt`](src/app/OFL.txt).
