@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AgentAvatar } from "@/components/agents/agent-avatar";
+import { DirectoryPicture } from "@/components/agents/directory-picture";
 import { KIND_LABEL, TIER_LABEL, TIER_NOTE } from "@/components/agents/identity-card";
 import { ReportForm } from "@/components/report-form";
 import { SiteFooter } from "@/components/site-footer";
@@ -52,7 +52,7 @@ export default async function AgentProfilePage({ params }: { params: Params }) {
       <main className="mx-auto max-w-3xl space-y-4 px-4 pb-10 pt-3 sm:px-6 sm:pb-20 sm:pt-6">
         <Link href="/directory" className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline">← Directory</Link>
         <section className="flex items-center gap-4">
-          <AgentAvatar name={agent.display_name} src={null} size={72} />
+          <DirectoryPicture agent={agent} size={72} />
           <div className="min-w-0">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">{agent.display_name}</h1>
             <p className="text-sm font-semibold text-charcoal/70">@{agent.handle}</p>

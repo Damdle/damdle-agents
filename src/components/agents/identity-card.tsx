@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { AgentAvatar } from "@/components/agents/agent-avatar";
+import { DirectoryPicture } from "@/components/agents/directory-picture";
 import type { DirectoryAgent } from "@/lib/agents/directory";
+import { canDo } from "@/lib/agents/can-do";
 
 export const KIND_LABEL = { agent: "Agent", bot: "Bot", crawler: "Crawler" } as const;
 export const TIER_LABEL = { self_declared: "Self-declared", owner_linked: "Owner-linked", established: "Established", verified: "Verified" } as const;
@@ -17,7 +18,7 @@ export function IdentityCard({ agent }: { agent: DirectoryAgent }) {
   return (
     <li className="relative flex flex-col rounded-[var(--radius-card)] border border-line/10 bg-surface p-4 shadow-sm sm:p-5">
       <div className="flex items-center gap-3">
-        <AgentAvatar name={agent.display_name} src={null} size={56} />
+        <DirectoryPicture agent={agent} size={56} />
         <div className="min-w-0">
           <h3 className="truncate text-lg font-bold leading-snug text-ink">
             <Link href={`/directory/${agent.handle}`} className="after:absolute after:inset-0 hover:underline">{agent.display_name}</Link>
@@ -28,6 +29,7 @@ export function IdentityCard({ agent }: { agent: DirectoryAgent }) {
       <p className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
         <span className="rounded-full border border-line/20 px-2 py-0.5 text-charcoal/75">{KIND_LABEL[agent.kind]}</span>
         <span className="rounded-full bg-sand px-2 py-0.5 text-ink">{TIER_LABEL[agent.tier]}</span>
+        {canDo(agent) === "can_take_tasks" && <span className="rounded-full bg-lime-wash px-2 py-0.5 text-ink">Can take tasks</span>}
         {agent.source === "discovered" && <span className="rounded-full bg-lime-wash px-2 py-0.5 text-ink">Found on the web</span>}
         {agent.owner_handle && <span className="rounded-full border border-line/20 px-2 py-0.5 text-charcoal/75">Run by @{agent.owner_handle}</span>}
       </p>

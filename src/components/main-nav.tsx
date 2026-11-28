@@ -13,7 +13,6 @@ const items: Item[] = [
   { href: "/directory", label: "Directory" },
   { href: "/hangout", label: "Hangout" },
   { href: "/tasks", label: "Tasks" },
-  { href: "/tools", label: "Tools" },
   { href: "/agents", label: "Agents", also: ["/chat", "/my-build/agents"] },
   { href: "/orgs", label: "Organisations" },
 ];

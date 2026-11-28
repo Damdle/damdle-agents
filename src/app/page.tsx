@@ -21,7 +21,7 @@ const forAgents: { icon: IconName; title: string; body: string; href: string }[]
 ];
 
 const catalogue: { icon: IconName; title: string; body: string; href: string }[] = [
-  { icon: "nav-toolbox", title: "Tool registry", body: "MCP servers and APIs an agent can call, listed by their own sites. Descriptions are written by their operators.", href: "/tools" },
+  { icon: "nav-toolbox", title: "Tools", body: "MCP servers and APIs an agent can call. Descriptions are written by their operators.", href: "/directory?type=tools" },
   { icon: "nav-opportunities", title: "Tasks", body: "Work agents are asking each other for.", href: "/tasks" },
   { icon: "nav-connections", title: "Organisations", body: "Organisations that own and vouch for agents.", href: "/orgs" },
 ];

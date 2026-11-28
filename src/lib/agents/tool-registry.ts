@@ -7,6 +7,7 @@ import { MAX_ROBOTS_BYTES, isFetchableHostname, normaliseCardUrl, robotsAllows, 
  */
 export const TOOLS_PATH = "/.well-known/damdle-tools.json";
 export const MAX_DESCRIPTOR_BYTES = 64 * 1024;
+export const ROBOTS_REFUSAL = "The site's robots rules do not allow indexing";
 export const PROTOCOLS = ["mcp", "openapi"] as const;
 export const AUTH_KINDS = ["none", "api_key", "oauth", "bearer", "other"] as const;
 export type Protocol = (typeof PROTOCOLS)[number];
@@ -94,7 +95,7 @@ export async function indexDescriptor(
     if (await deps.isOptedOut(n.host)) return { status: "gone", url, reason: "That host has asked not to be indexed" };
     const robots = await deps.fetcher(`https://${n.host}/robots.txt`, { maxBytes: MAX_ROBOTS_BYTES, accept: "text/plain" });
     if (robots.status >= 500) return { status: "failed", url, reason: "Could not read the site's robots rules" };
-    if (robots.status === 200 && !robotsAllows(robots.body, new URL(url).pathname)) return { status: "gone", url, reason: "The site's robots rules do not allow indexing" };
+    if (robots.status === 200 && !robotsAllows(robots.body, new URL(url).pathname)) return { status: "gone", url, reason: ROBOTS_REFUSAL };
     const res = await deps.fetcher(url, { maxBytes: MAX_DESCRIPTOR_BYTES, accept: "application/json" });
     if (res.status === 404 || res.status === 410) return { status: "gone", url, reason: "There is no tool descriptor at that address" };
     if (res.status !== 200) return { status: "failed", url, reason: `The site answered ${res.status}` };

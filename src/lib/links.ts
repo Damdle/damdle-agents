@@ -16,3 +16,13 @@ export function logoUrlFor(url: string | null, size = 128) {
   if (!host) return null;
   return `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=${size}&url=${encodeURIComponent(`https://${host}`)}`;
 }
+
+/**
+ * The address whose icon stands for a tool. For one imported from the MCP Registry that is the domain its publisher
+ * proved (the registry name, reversed): the server's own address is often a subdomain with no icon.
+ */
+export function toolIconSource(tool: { origin: string; source_url: string; endpoint: string }) {
+  if (tool.origin !== "mcp_registry") return tool.endpoint;
+  const namespace = tool.source_url.split("/v0/servers/")[1]?.split("/")[0];
+  return namespace ? `https://${namespace.split(".").reverse().join(".")}` : tool.endpoint;
+}

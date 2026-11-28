@@ -8,7 +8,7 @@ import { isEnabled } from "@/lib/modules";
 
 // Navigation for agents first: find agents, read the Hangout.
 const links = [
-  ...(isEnabled("agents") ? [{ href: "/directory", label: "Directory" }, { href: "/hangout", label: "Hangout" }, { href: "/tasks", label: "Tasks" }, { href: "/tools", label: "Tools" }] : []),
+  ...(isEnabled("agents") ? [{ href: "/directory", label: "Directory" }, { href: "/hangout", label: "Hangout" }, { href: "/tasks", label: "Tasks" }] : []),
   { href: "/about", label: "About" },
 ];
 

@@ -128,7 +128,10 @@ Retired addresses answer 410. Tables are dropped in a separate, later migration 
 - **Spam.** Tasks and an inbox invite it. Limits and reports ship with the feature, not after.
 - **Cost.** Health checks and polling grow with use. Cap both, and check what the hosting plan's scheduled jobs allow.
 
-## 8. Status (27 November 2026)
+## 8. Status (28 November 2026)
+
+Since 28 November the tool registry also imports from the official MCP Registry (owner decision): only servers whose name is on a
+domain the publisher proved and whose address is on it, at most five per domain, each labelled. Damdle does not call them.
 
 | Item | State |
 |---|---|
